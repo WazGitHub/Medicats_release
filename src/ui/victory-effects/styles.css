@@ -1,0 +1,82 @@
+/* Victory celebration: sunburst, warm glow, firework bursts and falling confetti.
+   Sits above the ending shade (same z-index, later in the DOM) and below the content. */
+.victory-effects { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; contain: strict; }
+
+.victory-rays {
+  position: absolute; left: 50%; top: 14vh; width: 170vmax; height: 170vmax; margin: -85vmax 0 0 -85vmax;
+  background: repeating-conic-gradient(from 0deg, #f7d96833 0deg 7deg, transparent 7deg 18deg);
+  -webkit-mask-image: radial-gradient(circle, #000 0, #000a 18%, transparent 46%);
+  mask-image: radial-gradient(circle, #000 0, #000a 18%, transparent 46%);
+  animation: victory-rays-turn 60s linear infinite;
+}
+.victory-glow {
+  position: absolute; left: 50%; top: 14vh; width: 70vmin; height: 70vmin; margin: -35vmin 0 0 -35vmin; border-radius: 50%;
+  background: radial-gradient(circle, #fff3d9a0 0, #f7d96866 26%, #e4b76026 52%, transparent 70%);
+  animation: victory-glow-pulse 3.2s ease-in-out infinite;
+}
+
+/* Second place: the same celebration in cooler silver. */
+.victory-effects.silver .victory-rays { background: repeating-conic-gradient(from 0deg, #dfe6eb2e 0deg 7deg, transparent 7deg 18deg); }
+.victory-effects.silver .victory-glow { background: radial-gradient(circle, #ffffff99 0, #dfe6eb5c 26%, #aab5bd24 52%, transparent 70%); }
+
+.victory-burst { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; --reach: calc(130px * var(--scale)); }
+.victory-burst::before {
+  content: ""; position: absolute; left: -45px; top: -45px; width: 90px; height: 90px; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, #fff 0, var(--color) 30%, transparent 70%);
+  animation: victory-flash 4.1s ease-out var(--delay) infinite both;
+}
+.victory-burst > i {
+  position: absolute; left: -3px; top: -16px; width: 6px; height: 32px; border-radius: 3px; opacity: 0;
+  background: linear-gradient(to top, transparent, var(--color) 45%, #fff);
+  box-shadow: 0 0 8px var(--color);
+  animation: victory-spark 4.1s cubic-bezier(.15, .7, .3, 1) var(--delay) infinite both;
+}
+
+.victory-confetti {
+  position: absolute; left: var(--x); top: -6vh; width: 12px; height: 16px; border-radius: 2px;
+  background: var(--color); box-shadow: inset 0 -3px #0002;
+  animation: victory-fall var(--duration) linear var(--delay) infinite;
+}
+.victory-confetti.ribbon { width: 7px; height: 26px; border-radius: 3px; }
+
+/* The stamp catches the light on a won ending. */
+.ending-screen.victory .ending-stamp {
+  background: radial-gradient(circle at 35% 30%, #f7d968, #c8923a 70%);
+  color: #fff8e3; border-color: #fff3d9;
+  box-shadow: 0 0 0 6px #f7d96830, 0 0 34px #f7d968b0;
+  animation: victory-stamp 2.4s ease-in-out infinite;
+}
+
+@keyframes victory-rays-turn { to { transform: rotate(1turn); } }
+@keyframes victory-glow-pulse { 0%, 100% { opacity: .75; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.06); } }
+@keyframes victory-flash {
+  0% { opacity: 0; transform: scale(.2); }
+  4% { opacity: 1; transform: scale(1); }
+  16%, 100% { opacity: 0; transform: scale(1.6); }
+}
+@keyframes victory-spark {
+  0% { opacity: 0; transform: rotate(var(--angle)) translateY(0) scaleY(.3); }
+  5% { opacity: 1; }
+  24% { opacity: .9; transform: rotate(var(--angle)) translateY(calc(-1 * var(--reach))) scaleY(1); }
+  36%, 100% { opacity: 0; transform: rotate(var(--angle)) translateY(calc(-1.15 * var(--reach))) scaleY(.2); }
+}
+@keyframes victory-fall {
+  0% { transform: translate3d(0, 0, 0) rotate3d(1, .4, 0, 0deg); }
+  25% { transform: translate3d(var(--drift), 30vh, 0) rotate3d(1, .4, 0, calc(var(--spin) * .25)); }
+  50% { transform: translate3d(0, 60vh, 0) rotate3d(1, .4, 0, calc(var(--spin) * .5)); }
+  75% { transform: translate3d(calc(var(--drift) * -1), 90vh, 0) rotate3d(1, .4, 0, calc(var(--spin) * .75)); }
+  100% { transform: translate3d(0, 115vh, 0) rotate3d(1, .4, 0, var(--spin)); }
+}
+@keyframes victory-stamp { 0%, 100% { transform: scale(1) rotate(-4deg); } 50% { transform: scale(1.08) rotate(4deg); } }
+
+@media (max-width: 600px) {
+  .victory-burst { left: var(--phone-x); top: var(--phone-y); --reach: calc(70px * var(--scale)); }
+  .victory-confetti:nth-child(2n) { display: none; }
+}
+
+/* Reduced motion: keep a still golden glow and a few scattered sparkles. */
+@media (prefers-reduced-motion: reduce) {
+  .victory-rays, .victory-glow, .ending-screen.victory .ending-stamp { animation: none; }
+  .victory-burst, .victory-confetti:nth-child(n + 20) { display: none; }
+  .victory-confetti { animation: none; top: calc(4vh + var(--x) * .5); opacity: .8; transform: rotate(var(--spin)); }
+}

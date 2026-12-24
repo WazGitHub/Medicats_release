@@ -1,0 +1,156 @@
+.is-walk .stage-pets, .is-walk .dock-toggle { display: none; }
+.walk-course { --walk-top: 88px; --walk-bottom: 146px; position: absolute; inset: 0; background: linear-gradient(160deg, #274b3f80, #152e2566); overflow: hidden; }
+.walk-banner { position: absolute; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 16px 26px; background: #193d32e8; z-index: 3; }
+.walk-banner .eyebrow { color: #dec68e; font-size: 10px; letter-spacing: 2px; margin-bottom: 4px; }
+.walk-banner h2 { font-size: 27px; color: #fff3d4; }
+.walk-stats { display: flex; align-items: center; gap: 23px; font-size: 15px; color: #efe8cd; }
+.walk-stats b { color: #f5d276; margin-left: 5px; }
+.walk-time { font-weight: 700; min-width: 35px; }
+.walk-tools { display: flex; flex-shrink: 0; gap: 8px; }
+.walk-tool, .walk-wallet { border: 1px solid #c9c39977; border-radius: 9px; color: #fff3d4; background: #456b55; min-height: 40px; padding: 7px 12px; }
+.walk-tool { min-width: 40px; font-size: 22px; line-height: 1; }
+.walk-tool:hover, .walk-wallet:hover { background: #608361; }
+.walk-wallet { font-size: inherit; white-space: nowrap; }
+.walk-wallet b { margin: 0; }
+.walk-road { position: absolute; inset: var(--walk-top) 3% var(--walk-bottom); touch-action: none; container-type: size; isolation: isolate; clip-path: inset(0 -20%); }
+.walk-paving { position: absolute; inset: 0; }
+.walk-surface { position: absolute; inset: 0; transform-origin: 0 0; overflow: hidden; background: #3f682f; }
+.walk-belt { position: absolute; inset: 0; width: 100%; height: 100%; }
+.walk-decoration { position: absolute; width: clamp(28px, 13cqw, 110px); aspect-ratio: 1; translate: -50% -100%; transform: scale(var(--actor-scale)); transform-origin: 50% 100%; background: var(--scenery-url) var(--sprite-position) 0 / 400% 100% no-repeat; pointer-events: none; }
+.scenery-pond { width: clamp(30px, 14cqw, 120px); }
+.scenery-flowers { width: clamp(18px, 7cqw, 60px); }
+.walk-horizon { position: absolute; top: calc(var(--walk-top) + 6px); left: 50%; translate: -50% 0; border: 2px solid #d5c28f; border-radius: 5px; background: #2e5949; padding: 4px 13px; white-space: nowrap; font-size: 12px; z-index: 2; }
+.walk-camille, .walk-passer, .walk-projectile { position: absolute; width: clamp(58px, 8vw, 112px); height: clamp(65px, 10vw, 145px); translate: -50% -100%; transform: scale(var(--actor-scale)); transform-origin: 50% 100%; pointer-events: none; filter: drop-shadow(0 5px 3px #25372544); }
+.walk-camille { width: clamp(54px, 22cqh, 140px); height: clamp(54px, 22cqh, 140px); background-image: var(--sprite-url); background-repeat: no-repeat; background-size: 300% 100%; background-position: var(--sprite-position, 50%) 0; z-index: 83; }
+.walk-camille.is-invulnerable { opacity: .5; filter: drop-shadow(0 0 7px #fff3bb); }
+.walk-passer { width: clamp(64px, 26cqh, 176px); height: auto; }
+.walk-powerup { position: absolute; width: clamp(34px, 9cqh, 62px); aspect-ratio: 1; translate: -50% -100%; transform: scale(var(--actor-scale)); transform-origin: 50% 100%; pointer-events: none; filter: drop-shadow(0 0 7px #fff3c9); }
+.walk-powerup img { width: 100%; height: 100%; object-fit: contain; }
+.powerup-fatigue { filter: drop-shadow(0 0 8px #80e5de); }
+.walk-powerup-guide { display: grid; gap: 8px; margin: 12px 0; }
+.walk-powerup-guide > div { display: flex; align-items: center; gap: 9px; font-size: 13px; }
+.walk-powerup-guide img { width: 36px; height: 36px; object-fit: contain; }
+.walk-sprite { display: block; width: 100%; aspect-ratio: 1; background-image: var(--sprite-url); background-repeat: no-repeat; background-size: 100% 100%; }
+.passer-cyclist { width: clamp(70px, 28cqh, 190px); }
+.passer-child { width: clamp(50px, 20cqh, 136px); }
+.walk-passer.is-hit { opacity: .35; }
+.walk-passer.is-slowed { filter: drop-shadow(0 0 7px #75cbd5); }
+.walk-collision { position: absolute; width: clamp(90px, 26cqh, 185px); aspect-ratio: 1; translate: -50% -75%; transform: scale(var(--actor-scale)); background: var(--sprite-url) var(--sprite-position, 0%) 0 / 300% 100% no-repeat; pointer-events: none; z-index: 145; filter: drop-shadow(0 2px 5px #77623866); }
+.walk-collision[hidden], .walk-turn[hidden] { display: none; }
+.walk-guard { position: absolute; width: clamp(40px, 5vw, 65px); height: 65px; translate: -50% -100%; transform: scale(var(--actor-scale)); transform-origin: 50% 100%; z-index: 81; border: 2px solid #d5f3ed; border-radius: 50%; background: #81c2b54d; box-shadow: 0 0 20px #c5f0d7b3; }
+.walk-guard .pet-art { width: 100%; height: 100%; object-fit: contain; }
+.walk-guard[hidden] { display: none; }
+.walk-turn { position: absolute; top: -25px; left: 50%; translate: -50%; color: #fff3c1; background: #a56b26; border: 1px solid #ffe39a; border-radius: 20px; font-size: 22px; font-style: normal; padding: 0 8px; }
+.walk-projectile { width: clamp(40px, 5vw, 70px); height: auto; border-radius: 50%; background: #fff1b94d; box-shadow: 0 0 15px #fff1b9a8; }
+.walk-projectile img { width: 100%; height: auto; }
+.walk-contact-count { position: absolute; bottom: -6px; right: -6px; min-width: 24px; padding: 3px; border: 1px solid #ffe39a; border-radius: 50%; text-align: center; background: #6b3a23; color: #fff3d4; font: bold 15px/1 Georgia, serif; }
+.walk-you { position: absolute; top: 78.4%; translate: -50%; font-size: 11px; color: #fff3d6; border-radius: 20px; background: #244e40e8; padding: 3px 12px; z-index: 85; }
+.walk-feedback { pointer-events: none; position: absolute; left: 50%; top: 40%; translate: -50%; width: max-content; max-width: 90%; text-align: center; border-radius: 12px; background: #fff2d6f2; color: #354c40; padding: 10px 20px; z-index: 150; box-shadow: 0 3px 15px #1f382c55; }
+.walk-feedback:empty { display: none; }
+.walk-intro { position: absolute; z-index: 180; top: calc(50% + var(--walk-top) / 2 + 16px); left: 50%; translate: -50% -50%; display: flex; flex-direction: column; width: min(520px, calc(100% - 34px)); max-height: calc(100% - var(--walk-top) - 60px); overflow: hidden; border: 1px solid #ddc68d; border-radius: 16px; background: #fff4dbf7; color: var(--ink); box-shadow: 0 8px 35px #0f2c2766; }
+.walk-intro-scroll { padding: 24px 28px 8px; overflow: auto; min-height: 0; }
+.walk-recap { width: min(560px, calc(100% - 28px)); top: calc(50% + var(--walk-top) / 2); max-height: calc(100% - var(--walk-top) - 24px); }
+.walk-recap .walk-result { margin: 14px 0 0; }
+.walk-recap .walk-recap-note { font-size: 12px; line-height: 1.5; }
+.walk-course.is-recap .walk-feedback, .walk-course.is-recap .walk-collision, .walk-course.is-recap .walk-horizon { display: none; }
+.is-walk-recap .activity-dock { display: none; }
+.walk-intro h2 { font-size: 27px; }
+.walk-intro p { font-size: 15px; line-height: 1.5; margin: 10px 0; }
+.walk-intro .eyebrow { font-size: 10px; }
+.walk-intro > .button { width: calc(100% - 56px); margin: 0 28px 20px; flex-shrink: 0; }
+.walk-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0; }
+.walk-legend > div { display: flex; align-items: center; gap: 7px; }
+.walk-legend .walk-sprite { width: 42px; height: 42px; flex-shrink: 0; }
+.walk-legend b, .walk-legend small { display: block; font-size: 13px; }
+.walk-legend small { font-size: 11px; line-height: 1.4; color: #7d805e; }
+.walk-traffic-hint { color: #557447; font-weight: 700; }
+.walk-pet-guide summary { cursor: pointer; font-size: 13px; font-weight: 700; }
+.walk-pet-guide p { font-size: 12px; }
+.is-walk .activity-dock { left: 24px; right: 24px; width: min(1100px, calc(100% - 48px)); margin: 0 auto; bottom: max(24px, env(safe-area-inset-bottom)); }
+.is-walk .dock-content { padding: 14px 18px; max-height: 150px; }
+.walk-controls { display: flex; gap: 24px; align-items: center; }
+.walk-steering { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.walk-steering .button { min-width: 48px; min-height: 46px; font-size: 23px; padding: 6px; }
+.walk-steering > span { font-size: 12px; max-width: 70px; text-align: center; }
+.walk-abilities { display: flex; flex: 1; gap: 9px; }
+.walk-ability { display: flex; align-items: center; gap: 5px; min-width: 0; flex: 1; min-height: 57px; background: #fffaf0; color: #354c40; border: 1px solid #c9b57d; border-radius: 11px; padding: 4px 8px; position: relative; }
+.walk-ability:disabled { opacity: .65; }
+.walk-ability .pet-art { width: 45px; height: 45px; object-fit: contain; }
+.walk-ability span { text-align: left; min-width: 0; }
+.walk-ability b, .walk-ability small { display: block; font-size: 13px; }
+.walk-ability small { font-size: 11px; color: #7c8060; }
+.walk-ability kbd { font-size: 10px; color: #8d835d; position: absolute; right: 4px; top: 2px; }
+.dock-content > .walk-control-hint { font-size: 11px; margin: 7px 0 0; text-align: center; }
+.walk-touch-hint { display: none; }
+.walk-result { padding: 16px; border-radius: 12px; margin: 16px 0; background: #dedab7; }
+.walk-result > span { font-size: 25px; font-weight: 700; }
+.walk-result p { font-size: 14px; margin: 8px 0; }
+@media (max-width: 380px), (max-height: 500px) {
+  .is-walk .passive-items ~ .walk-course .walk-horizon { left: 12px; translate: 0; }
+}
+@media (max-width: 1100px) {
+  .walk-controls { gap: 12px; }
+  .walk-steering > span { display: none; }
+  .walk-ability .pet-art { width: 34px; height: 38px; }
+}
+@media (max-width: 760px) {
+  .walk-course { --walk-top: 110px; --walk-bottom: 210px; }
+  .walk-banner { padding: max(12px, env(safe-area-inset-top)) 14px 10px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .walk-heading { grid-column: 1; grid-row: 1; }
+  .walk-tools { grid-column: 2; grid-row: 1; gap: 6px; }
+  .walk-tool { min-width: 36px; min-height: 36px; padding: 5px 8px; }
+  .walk-banner h2 { font-size: 22px; }
+  .walk-banner .eyebrow { display: none; }
+  .walk-stats { grid-column: 1 / -1; grid-row: 2; font-size: 12px; gap: 16px; justify-content: space-between; }
+  .walk-wallet { min-height: 28px; padding: 4px 8px; }
+  .walk-road { left: 0; right: 0; }
+  .walk-intro { width: min(460px, calc(100% - 24px)); }
+  .walk-intro-scroll { padding: 13px 13px 7px; }
+  .walk-intro > .button { width: calc(100% - 26px); margin: 0 13px 13px; }
+  .walk-intro .eyebrow { display: none; }
+  .walk-intro h2 { font-size: 21px; }
+  .walk-intro p { font-size: 12px; margin: 7px 0; }
+  .walk-intro .button { font-size: 14px; min-height: 42px; padding: 8px; }
+  .walk-legend { grid-template-columns: 1fr; gap: 5px; margin: 10px 0; }
+  .walk-legend .walk-sprite { width: 32px; height: 32px; }
+  .walk-legend b { font-size: 12px; }
+  .walk-legend small { font-size: 10px; }
+  .walk-feedback { font-size: 12px; padding: 7px; }
+  .is-walk .activity-dock { left: 12px; right: 12px; width: calc(100% - 24px); bottom: max(12px, env(safe-area-inset-bottom)); }
+  .is-walk .dock-content { padding: 10px; max-height: 190px; }
+  .walk-controls { flex-direction: column; gap: 8px; }
+  .walk-steering { width: 100%; justify-content: space-between; }
+  .walk-steering > span { display: block; max-width: 90px; }
+  .walk-abilities { width: 100%; gap: 5px; }
+  .walk-ability { flex-direction: column; padding: 4px 2px; min-height: 76px; gap: 0; }
+  .walk-ability .pet-art { width: 30px; height: 31px; }
+  .walk-ability span { text-align: center; }
+  .walk-ability b { font-size: 10px; }
+  .walk-ability small { font-size: 9px; }
+  .dock-content > .walk-control-hint { font-size: 10px; margin-top: 5px; }
+  .walk-keyboard-hint { display: none; }
+  .walk-touch-hint { display: inline; }
+}
+@media (max-height: 540px) {
+  .walk-course { --walk-top: 64px; --walk-bottom: 120px; }
+  .walk-banner { display: flex; padding: 8px 14px; gap: 12px; }
+  .walk-banner .eyebrow { display: none; }
+  .walk-banner h2 { font-size: 22px; }
+  .walk-stats { gap: 14px; font-size: 12px; }
+  .walk-tool { min-height: 34px; min-width: 34px; padding: 5px 8px; }
+  .walk-tools { gap: 6px; }
+  .walk-intro-scroll { padding: 14px 20px 6px; }
+  .walk-intro h2 { font-size: 22px; }
+  .walk-intro p { font-size: 12px; margin: 6px 0; }
+  .walk-intro .walk-legend { gap: 7px; margin: 10px 0; }
+  .walk-intro > .button { margin-bottom: 12px; min-height: 38px; padding: 7px; }
+  .is-walk .activity-dock { left: 12px; right: 12px; width: calc(100% - 24px); bottom: max(10px, env(safe-area-inset-bottom)); }
+  .is-walk .dock-content { padding: 9px 12px; max-height: 100px; }
+  .walk-intro .walk-legend { grid-template-columns: 1fr 1fr; }
+  .walk-controls { flex-direction: row; }
+  .walk-steering { width: 105px; gap: 5px; }
+  .walk-steering > span { display: none; }
+  .walk-ability { min-height: 55px; flex-direction: row; }
+  .walk-abilities { width: auto; }
+  .walk-ability span { text-align: left; }
+}

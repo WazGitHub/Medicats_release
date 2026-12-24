@@ -1,0 +1,68 @@
+.finale-screen {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: clamp(14px, 3vw, 44px);
+  padding-top: 85px;
+}
+.finale-screen .world-shade {
+  background: linear-gradient(180deg, #00000020, #00000099 45%, #000000de);
+}
+.finale-toolbar {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  z-index: 20;
+  display: flex;
+  gap: 12px;
+}
+.finale-panel {
+  position: relative;
+  z-index: 10;
+  width: min(100%, 1000px);
+  max-height: calc(100dvh - 120px);
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #fff4dc80 transparent;
+  padding: clamp(20px, 3vw, 40px);
+  color: #fff4dc;
+  text-shadow: 0 2px 6px #000, 0 0 20px #00000080;
+}
+.finale-panel .dialogue-reveal { color: #f0dfbb; }
+.finale-panel .button { text-shadow: none; }
+.finale-story { font-size: clamp(20px, 2vw, 25px); line-height: 1.65; white-space: pre-wrap; }
+.finale-choices { display: grid; gap: 12px; margin-top: 24px; }
+.finale-choices .button { width: 100%; text-align: left; white-space: normal; }
+.finale-navigation { display: flex; justify-content: flex-end; margin-top: 24px; }
+.finale-checkpoint { margin-top: 24px; padding-top: 20px; border-top: 1px solid #fff4dc60; }
+.finale-checkpoint p { margin: 8px 0 18px; }
+.finale-screen .hud-footer { position: static; margin-top: 16px; }
+@media (max-width: 600px) {
+  .finale-screen { padding: 80px 12px 16px; }
+  .finale-toolbar { top: 12px; right: 12px; }
+  .finale-screen .world-shade { background: linear-gradient(180deg, #00000099, #000000de); }
+  .finale-panel { max-height: calc(100dvh - 105px); padding: 20px; }
+  .finale-navigation .button { width: 100%; }
+  .world-background.finale-defeat { background-position: 18% center; }
+}
+@media (max-height: 500px) {
+  .finale-screen { padding: 75px 16px 16px; }
+  .finale-panel { max-height: calc(100dvh - 95px); padding: 16px 24px; }
+  .finale-story { font-size: 20px; line-height: 1.4; }
+  .finale-choices { gap: 8px; margin-top: 14px; }
+  .finale-panel .button { min-height: 44px; padding: 10px 16px; }
+}
+.world-background.finale-black { background: #000; }
+.world-background.finale-hospital-barricaded { background-image: url('../../assets/visuals/backgrounds/web/finale-cochin-post-apocalyptic-v1.webp'); }
+.world-background.finale-hospital-corridor { background-image: url('../../assets/visuals/backgrounds/web/finale-hospital-corridor-pov-v1.webp'); }
+.world-background.finale-dermatologists-window { background-image: url('../../assets/visuals/backgrounds/web/finale-dermatologists-horde-pov-v1.webp'); }
+.world-background.finale-hospital-battle { background-image: url('../../assets/visuals/backgrounds/web/finale-hospital-battle-pov-v1.webp'); }
+.world-background.finale-victory { background-image: url('../../assets/visuals/backgrounds/web/finale-victory-mosaic-bust-v2.webp'); }
+.world-background.finale-defeat { background-image: url('../../assets/visuals/backgrounds/web/finale-defeat-ending-v2.webp'); }
+.ending-screen .adoption-shade {
+  background: linear-gradient(180deg, #00000030, #00000099 45%, #000000de);
+  backdrop-filter: none;
+}
+.ending-screen .ending-content { text-shadow: 0 2px 6px #000; }
+.finale-screen:has(.finale-black) .film-grain { display: none; }
+

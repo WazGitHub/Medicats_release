@@ -1,0 +1,59 @@
+.adoption-carousel {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 710px) 48px;
+  align-items: center;
+  gap: 14px;
+  width: min(840px, 100%);
+  margin: 24px auto 12px;
+}
+.adoption-window { grid-column: 2; grid-row: 1; overflow: hidden; border-radius: 18px; box-shadow: 3px 5px 0 var(--retro-shadow, #182f2b66); touch-action: pan-y; }
+.adoption-track { display: flex; transition: transform 280ms ease; }
+.adoption-carousel .adoption-card { flex: 0 0 100%; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); box-shadow: none; }
+.adoption-carousel .adoption-art { height: auto; min-height: 290px; border-bottom: 0; border-right: 1px solid var(--line); }
+.adoption-carousel .adoption-art > .pet-art { width: 95%; height: 280px; }
+.adoption-carousel .adoption-card-body { display: flex; flex-direction: column; justify-content: center; padding: 26px; }
+.adoption-carousel .adoption-card-body > .button { margin-top: 24px; }
+.adoption-carousel .adoption-card-body p { min-height: 0; }
+.adoption-carousel .trait { align-self: flex-start; }
+.adoption-arrow { width: 48px; height: 48px; padding: 0; font: 38px/1 Georgia, serif; }
+.adoption-previous { grid-column: 1; grid-row: 1; }
+.adoption-next { grid-column: 3; grid-row: 1; }
+.adoption-picker { grid-column: 2; grid-row: 2; display: flex; justify-content: center; gap: 10px; }
+.adoption-thumbnail { width: 54px; height: 54px; padding: 2px; border: 2px solid transparent; border-radius: 50%; background: #fff3d924; cursor: pointer; transition: background 180ms, border-color 180ms; }
+.adoption-thumbnail .pet-art { width: 100%; height: 100%; }
+.adoption-thumbnail[aria-pressed="true"] { background: var(--paper); border-color: var(--gold); }
+.adoption-thumbnail:hover { border-color: var(--paper); }
+.adoption-carousel button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.adoption-position { grid-column: 1 / -1; margin: 0; font-size: 13px; color: #f9e9bd; }
+.adoption-screen .adoption-picked { flex-wrap: wrap; }
+
+@media (max-width: 760px) {
+  .adoption-screen .adoption-content { padding: 38px 16px 20px; }
+  .adoption-screen .adoption-step { margin-top: 12px; }
+  .adoption-carousel { max-width: 430px; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 10px; margin-top: 18px; }
+  .adoption-window { grid-column: 1 / -1; }
+  .adoption-carousel .adoption-card { grid-template-columns: minmax(0, 1fr); }
+  .adoption-carousel .adoption-art { min-height: 0; height: 180px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .adoption-carousel .adoption-art > .pet-art { height: 175px; width: 80%; }
+  .adoption-carousel .adoption-card-body { padding: 18px 22px; }
+  .adoption-carousel .adoption-card-body p { margin: 10px 0; }
+  .adoption-carousel .adoption-card-body > .button { margin-top: 16px; min-height: 44px; }
+  .adoption-arrow { width: 44px; height: 44px; }
+  .adoption-previous, .adoption-next { grid-row: 2; }
+  .adoption-picker { gap: 4px; }
+  .adoption-thumbnail { width: clamp(32px, 10vw, 48px); height: clamp(32px, 10vw, 48px); }
+}
+@media (max-height: 500px) and (min-width: 600px) {
+  .adoption-screen .adoption-content { padding-top: 16px; }
+  .adoption-screen .adoption-content > h1 { font-size: 27px; }
+  .adoption-screen .adoption-step { margin-top: 6px; }
+  .adoption-carousel { max-width: 710px; margin-top: 12px; }
+  .adoption-carousel .adoption-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .adoption-carousel .adoption-art { height: 210px; border: 0; }
+  .adoption-carousel .adoption-art > .pet-art { height: 200px; }
+  .adoption-carousel .adoption-card-body { padding: 14px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .adoption-track, .adoption-thumbnail { transition: none; }
+  .adoption-carousel .pet-art { animation: none; }
+}

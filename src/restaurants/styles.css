@@ -1,0 +1,54 @@
+.world-background.restaurant-chez-peppe { background-image: url('../../assets/visuals/backgrounds/web/restaurant-chez-peppe.webp'); }
+.world-background.restaurant-nouilles-raviolis-bar { background-image: url('../../assets/visuals/backgrounds/web/restaurant-nouilles-raviolis-bar.webp'); }
+.activity-options.home-excursions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.restaurant-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.restaurant-list .restaurant-destination { display: flex; flex-direction: column; padding: 0; overflow: hidden; white-space: normal; }
+.restaurant-destination img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+.restaurant-destination > span { display: grid; gap: 8px; padding: 18px 12px; }
+.restaurant-destination small { font: 13px/1.5 'Segoe UI', sans-serif; }
+.activity-dock.restaurant-dock {
+  top: 50%; left: calc(50% + (var(--scene-left) - 28px) / 2); right: auto; bottom: auto;
+  translate: -50% -50%; width: min(1120px, calc(100% - var(--scene-left) - 28px)); border-radius: 18px;
+}
+.restaurant-dock .dock-content { max-height: calc(100dvh - 260px); overflow-y: auto; padding: 24px; scrollbar-width: thin; }
+.restaurant-heading h2 { margin: 8px 0; font-size: 32px; }
+.restaurant-heading p { font-size: 15px; line-height: 1.5; margin: 8px 0 20px; }
+.restaurant-courses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.restaurant-course { min-width: 0; border: 0; padding: 0; margin: 0; }
+.restaurant-course legend { font: 23px/1.4 var(--retro-display, Georgia, serif); color: var(--retro-rust, #a63e32); padding: 0 0 10px; }
+.dish-option {
+  display: flex; flex-direction: column; gap: 10px; width: 100%; padding: 14px; margin: 0 0 12px;
+  color: var(--ink); background: #fffaed; border: 2px solid #c8af81; border-radius: 10px;
+  text-align: left; font-size: 14px; line-height: 1.5; overflow-wrap: anywhere;
+}
+.dish-option:hover:not(:disabled), .dish-option.selected { border-color: #315d5a; background: #ecf1dc; box-shadow: inset 0 0 0 1px #315d5a; }
+.dish-option:focus-visible { outline: 3px solid #a63e32; outline-offset: 3px; }
+.dish-option:disabled:not(.selected) { opacity: .6; }
+.dish-name { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; width: 100%; }
+.dish-name b { flex: 1 1 110px; }
+.dish-name strong { white-space: nowrap; color: #a63e32; }
+.dish-description { color: #746650; font-size: 12px; }
+.dish-benefits { display: grid; gap: 3px; color: #315d5a; font-size: 12px; }
+.restaurant-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 12px; border-top: 1px solid #c8af81; }
+.restaurant-footer > div { display: grid; gap: 5px; }
+.restaurant-footer small, .restaurant-footer p { font-size: 13px; }
+.restaurant-footer p { flex: 1 0 100%; margin: 0; line-height: 1.5; }
+.restaurant-footer .button { white-space: normal; }
+@media (max-width: 1050px) {
+  .restaurant-courses { grid-template-columns: 1fr; }
+  .restaurant-course { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+}
+@media (max-width: 760px) {
+  .activity-dock.restaurant-dock { top: 178px; bottom: 28px; left: var(--scene-left); right: 10px; translate: none; width: auto; }
+  .restaurant-dock .dock-content { max-height: 100%; height: 100%; padding: 14px; }
+  .restaurant-heading h2 { font-size: 24px; overflow-wrap: anywhere; }
+  .restaurant-heading p { font-size: 13px; }
+  .restaurant-course, .restaurant-list { grid-template-columns: 1fr; }
+  .restaurant-course legend { font-size: 21px; }
+  .dish-option { padding: 10px; }
+  .restaurant-footer .button { width: 100%; min-height: 44px; font-size: 16px; padding: 12px 8px; }
+}
+@media (max-height: 480px) {
+  .activity-dock.restaurant-dock { top: 112px; bottom: 20px; left: var(--scene-left); right: 10px; width: auto; translate: none; }
+  .restaurant-dock .dock-content { max-height: 100%; height: 100%; padding: 14px; }
+}

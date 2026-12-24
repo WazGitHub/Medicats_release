@@ -1,0 +1,15 @@
+.skill-list { display: grid; gap: 12px; margin: 15px 0; }
+.skill-card { min-width: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 9px; background: var(--retro-card, var(--paper)); overflow-wrap: anywhere; }
+.skill-list dt { font-weight: 700; margin: 0; }
+.skill-list dd { margin: 5px 0 0; font-size: 15px; line-height: 1.65; }
+.skill-list small { display: block; color: var(--muted); margin-top: 5px; }
+.skill-list .skill-passive { color: var(--ink); font-size: 14px; line-height: 1.6; margin-top: 7px; padding-left: 9px; border-left: 2px solid var(--retro-teal, var(--line)); }
+.notification-content > .notification-passive { color: var(--ink); font-size: 15px; line-height: 1.65; margin-top: 16px; padding-left: 12px; border-left: 2px solid var(--gold); }
+.skill-pantry { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 12px; }
+.skill-pantry h3 small { font: 14px "Segoe UI", Arial, sans-serif; white-space: nowrap; }
+.skill-pantry > p { margin: 10px 0; }
+.skill-pantry summary { cursor: pointer; font-weight: 600; margin-top: 12px; }
+.pantry-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.pantry-row > span { flex: 1; min-width: min(170px,100%); }
+.pantry-row .button { font-size: 12px; padding: 8px 10px; min-height: 38px; }
+.target-pet .free-care { font: 11px/1.5 "Segoe UI", Arial, sans-serif; color: var(--ink); }

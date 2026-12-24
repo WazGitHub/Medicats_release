@@ -1,0 +1,22 @@
+.modal-body .autosave-list {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  list-style: none;
+}
+.autosave-list > li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 10px 0;
+  border-bottom: 1px solid currentColor;
+}
+.autosave-list > li > div { min-width: 0; }
+.autosave-list b, .autosave-list small { display: block; overflow-wrap: anywhere; }
+.autosave-list small { opacity: .8; }
+.autosave-list .button { flex-shrink: 0; }
+@media (max-width: 420px) {
+  .autosave-list > li { align-items: stretch; flex-direction: column; }
+}

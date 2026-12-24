@@ -1,0 +1,8 @@
+.event-choices .choice { min-width: 0; }
+.choice-content { display: block; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.choice-pets { float: right; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; max-width: 100%; margin: 0 0 6px 10px; }
+.choice-pets .pet-art { width: 64px; height: 64px; }
+
+@media (max-width: 760px) {
+  .choice-pets .pet-art { width: 52px; height: 52px; }
+}

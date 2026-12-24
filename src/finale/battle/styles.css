@@ -1,0 +1,112 @@
+.finale-screen:has(.finale-battle) .world-shade { background: linear-gradient(#0009, #000c); }
+.finale-battle { position: relative; z-index: 10; width: min(1120px, 100%); max-height: calc(100dvh - 105px); overflow: auto; padding: 8px; color: #fff4dc; scrollbar-width: thin; scrollbar-color: #fff4dc80 transparent; text-shadow: 0 2px 6px #000; }
+.battle-health { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; width: min(620px, 100%); margin: 0 auto; font-size: 19px; }
+.battle-health-track { flex-basis: 100%; height: 22px; background: #1d1513; border: 2px solid #fff0c3; border-radius: 20px; overflow: hidden; box-shadow: 0 3px 8px #0009; }
+.battle-health-track i { display: block; height: 100%; background: linear-gradient(#ed9978, #b43e30); }
+.battle-stage { position: relative; height: clamp(300px, 52dvh, 500px); overflow: hidden; }
+.battle-floor { position: absolute; inset: auto 5% 2%; height: 22%; border-radius: 50%; background: radial-gradient(ellipse, #0009, #0000 70%); }
+.battle-boss-anchor { position: absolute; right: 7%; bottom: 3%; height: 96%; aspect-ratio: 1; max-width: 48%; pointer-events: none; }
+.battle-boss { position: relative; z-index: 2; display: block; width: 100%; height: 100%; object-fit: contain; transform: scaleX(-1); transform-origin: 50% 88%; filter: drop-shadow(0 8px 7px #0009); }
+.battle-lineup { position: absolute; left: 1%; right: 49%; bottom: 3%; display: flex; align-items: flex-end; justify-content: center; }
+.battle-lineup .pet-art { width: 40%; margin-left: -5%; filter: drop-shadow(0 6px 6px #0009); }
+.battle-lineup .pet-art:first-child { margin-left: 0; }
+.battle-attacker { position: absolute; left: 4%; bottom: 3%; width: 24%; z-index: 3; }
+.battle-attacker .pet-art, .battle-clone .pet-art, .battle-baby .pet-art { width: 100%; }
+.battle-status { min-height: 48px; margin: 8px 0 14px; text-align: center; font-size: 18px; line-height: 1.5; }
+.battle-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 4px; }
+.battle-action { display: flex; flex-direction: column; gap: 7px; text-align: center; white-space: normal; text-shadow: none; line-height: 1.4; }
+.battle-action strong { font-family: var(--retro-display, Georgia, serif); font-size: 21px; font-weight: 400; }
+.battle-action small { font-size: 14px; }
+.battle-damage { position: absolute; left: 68%; top: 10%; z-index: 8; color: #ffe4a8; font: bold clamp(28px, 4vw, 48px) Georgia, serif; text-shadow: 2px 3px #751c15, 0 0 14px #000; animation: battle-damage var(--attack-time) both; }
+.attacking .battle-boss { animation-duration: var(--attack-time); animation-fill-mode: both; animation-timing-function: ease-in-out; }
+.attack-gas .battle-boss { animation-name: battle-hit-gas; }
+.attack-fire .battle-boss { animation-name: battle-hit-fire; }
+.attack-clones .battle-boss { animation-name: battle-hit-clones; }
+.attack-babies .battle-boss { animation-name: battle-hit-babies; }
+.attack-tears .battle-boss { animation-name: battle-hit-tears; }
+.battle-hit-effects { position: absolute; inset: 0; z-index: 8; pointer-events: none; }
+.battle-hit-particle { position: absolute; display: block; opacity: 0; animation-duration: var(--attack-time); animation-delay: calc(var(--i) * 35ms); animation-fill-mode: both; animation-timing-function: ease-out; }
+.attack-gas .battle-hit-particle { left: calc(24% + var(--i) * 3%); top: calc(22% + var(--i) * 2%); width: calc(7% + var(--i) * 1%); aspect-ratio: 1; border-radius: 50%; background: #bac875bb; box-shadow: inset 2px 2px #eff4b580; animation-name: battle-cough-puff; }
+.attack-fire .battle-hit-particle { left: calc(22% + var(--i) * 13%); top: calc(32% + var(--i) * 5%); width: 5%; height: 8%; background: linear-gradient(#fff0a3, #ec713b); clip-path: polygon(50% 0, 100% 65%, 55% 100%, 0 70%); animation-name: battle-hit-ember; }
+.attack-clones .battle-hit-particle { left: calc(12% + var(--i) * 15%); top: calc(28% + var(--i) * 6%); width: 22%; height: 5%; rotate: calc(-45deg + var(--i) * 21deg); background: linear-gradient(90deg, #fff5cf, #c18ccb); clip-path: polygon(0 40%, 100% 0, 30% 60%, 0 100%); animation-name: battle-hit-slash; }
+.attack-babies .battle-hit-particle { left: calc(14% + var(--i) * 15%); top: calc(8% + var(--i) * 2%); width: 9%; aspect-ratio: 1; background: #ffe28f; clip-path: polygon(50% 0, 62% 35%, 100% 38%, 72% 61%, 81% 100%, 50% 77%, 19% 100%, 28% 61%, 0 38%, 38% 35%); animation-name: battle-stunned-star; }
+.attack-tears .battle-hit-particle { left: calc(20% + var(--i) * 14%); top: calc(60% - var(--i) * 7%); width: 7%; aspect-ratio: 1; border: 2px solid #d9f9ff; border-radius: 50%; background: #7bcade55; box-shadow: inset 2px 2px #fff9; animation-name: battle-hit-bubble; }
+.attack-gas .battle-attacker { animation: battle-orbit var(--attack-time) both; }
+.battle-gas { position: absolute; left: calc(45% + var(--i) * 5%); bottom: calc(5% + var(--i) * 8%); width: 22%; height: 33%; border-radius: 45%; background: radial-gradient(ellipse at 30% 40%, #d2e27dab, #78994dcc 45%, #33473100 72%); animation: battle-gas var(--attack-time) both; z-index: 4; }
+.battle-fire { position: absolute; left: 78%; top: 29%; width: 300%; height: 60%; transform-origin: left center; clip-path: polygon(0 45%, 25% 35%, 16% 12%, 42% 23%, 65% 0, 76% 21%, 100% 12%, 90% 50%, 100% 85%, 68% 80%, 53% 100%, 28% 71%, 0 55%); background: radial-gradient(ellipse at left, #fff5a8, #ffc54c 32%, #e96026 66%, #bd3420 85%); animation: battle-fire var(--attack-time) both; z-index: 5; }
+.attack-fire .battle-attacker, .attack-tears .battle-attacker { animation: battle-brace var(--attack-time) both; }
+.battle-clone { position: absolute; left: calc(36% + var(--i) * 13%); bottom: calc(5% + var(--i) * 10%); width: 20%; z-index: 4; animation: battle-clone var(--attack-time) both; }
+.attack-clones .battle-attacker { animation: battle-charge var(--attack-time) both; }
+.battle-baby { position: absolute; left: calc(-10% - var(--i) * 7%); bottom: calc(1% + var(--i) * 4%); width: 12%; z-index: 5; animation: battle-babies var(--attack-time) both; }
+.battle-tear { position: absolute; left: calc(20% + var(--i) * 8%); top: 28%; width: 12px; height: 23px; border-radius: 60% 5% 60% 60%; rotate: -35deg; background: #8fd7f5; box-shadow: inset 3px 2px #e4faff; animation: battle-tears var(--attack-time) both; }
+.battle-flood { position: absolute; inset: auto 0 0; height: 48%; border-radius: 45% 45% 0 0; background: repeating-radial-gradient(ellipse at 55% 0, #9ae1edaa 0 10px, #3c9fbed9 13px 22px); transform-origin: bottom; animation: battle-flood var(--attack-time) both; z-index: 6; }
+@keyframes battle-orbit { 0%, 100% { left: 4%; bottom: 3%; } 25% { left: 60%; bottom: 5%; } 50% { left: 70%; bottom: 30%; scale: .75; } 75% { left: 45%; bottom: 35%; scale: .8; } }
+@keyframes battle-hit-gas {
+  0%, 22%, 100% { translate: 0; rotate: 0deg; scale: 1; filter: drop-shadow(0 8px 7px #0009); }
+  32%, 48%, 64% { translate: -2% 1%; rotate: -5deg; scale: 1.03 .97; }
+  40%, 56%, 74% { translate: 1% 0; rotate: 2deg; scale: .98 1.02; }
+  30%, 78% { filter: sepia(.6) hue-rotate(25deg) saturate(.8) drop-shadow(0 0 9px #8aa84d); }
+}
+@keyframes battle-hit-fire {
+  0%, 20%, 100% { translate: 0; rotate: 0deg; scale: 1; filter: drop-shadow(0 8px 7px #0009); }
+  32% { translate: 6% 2%; rotate: 9deg; scale: .96 .98; filter: brightness(1.35) sepia(.35) drop-shadow(0 0 12px #ed6f31); }
+  48% { translate: 5% 0; rotate: 6deg; scale: 1; }
+  62%, 76% { filter: brightness(.7) saturate(.65) drop-shadow(0 8px 7px #0009); }
+  85% { translate: 1% 0; rotate: -3deg; scale: 1; }
+}
+@keyframes battle-hit-clones {
+  0%, 20%, 100% { translate: 0; rotate: 0deg; scale: 1; filter: drop-shadow(0 8px 7px #0009); }
+  30%, 54% { translate: 4% 1%; rotate: 7deg; scale: .98 .98; }
+  42%, 66% { translate: -4% 1%; rotate: -7deg; scale: 1.02 .97; }
+  78% { translate: 2% 0; rotate: 4deg; scale: 1; }
+  28%, 70% { filter: drop-shadow(0 0 9px #c18ccb) drop-shadow(0 8px 7px #0009); }
+}
+@keyframes battle-hit-babies {
+  0%, 38%, 100% { translate: 0; rotate: 0deg; scale: 1; filter: drop-shadow(0 8px 7px #0009); }
+  50% { translate: 5% -4%; rotate: -8deg; scale: 1.06 .95; }
+  62% { translate: 2% 0; rotate: 8deg; scale: .94 1.06; }
+  72% { translate: 4% -2%; rotate: -7deg; scale: 1.03 .98; }
+  84% { translate: 0; rotate: 3deg; scale: 1; }
+  50%, 78% { filter: drop-shadow(0 0 9px #ffe28f) drop-shadow(0 8px 7px #0009); }
+}
+@keyframes battle-hit-tears {
+  0%, 25%, 100% { translate: 0; rotate: 0deg; scale: 1; filter: drop-shadow(0 8px 7px #0009); }
+  42% { translate: -3% -2%; rotate: -8deg; }
+  58% { translate: 4% -3%; rotate: 7deg; }
+  76% { translate: -2% -1%; rotate: -6deg; }
+  88% { translate: 1% -1%; rotate: 3deg; }
+  38%, 80% { filter: saturate(.6) drop-shadow(0 0 12px #72c8df) drop-shadow(0 8px 7px #0009); }
+}
+@keyframes battle-cough-puff { 0%, 25% { opacity: 0; scale: .4; translate: 0; } 35%, 70% { opacity: .8; } 100% { opacity: 0; translate: -50px -40px; scale: 1.4; } }
+@keyframes battle-hit-ember { 0%, 25% { opacity: 0; scale: .3; translate: 0; rotate: 0deg; } 35%, 70% { opacity: .9; scale: 1; } 100% { opacity: 0; translate: calc((var(--i) - 2) * 18px) -85px; rotate: 140deg; scale: .3; } }
+@keyframes battle-hit-slash { 0%, 24% { opacity: 0; scale: .2; translate: -12px 0; } 34%, 68% { opacity: .95; scale: 1; } 84%, 100% { opacity: 0; translate: 18px -8px; scale: .6; } }
+@keyframes battle-stunned-star { 0%, 40% { opacity: 0; scale: .3; translate: -10px -10px; rotate: 0deg; } 52%, 78% { opacity: 1; scale: 1; } 100% { opacity: 0; translate: 10px 3px; rotate: 180deg; scale: .6; } }
+@keyframes battle-hit-bubble { 0%, 30% { opacity: 0; scale: .6; translate: 0; } 45%, 80% { opacity: .85; } 100% { opacity: 0; translate: 0 -110px; scale: 1.2; } }
+@keyframes battle-damage { 0%, 35% { opacity: 0; translate: 0 20px; } 50%, 78% { opacity: 1; } 100% { opacity: 0; translate: 0 -45px; } }
+@keyframes battle-gas { 0%, 12%, 100% { opacity: 0; scale: .4; } 40%, 75% { opacity: .9; scale: 1.25; } }
+@keyframes battle-fire { 0%, 12%, 100% { opacity: 0; scale: .05 1; } 30%, 70% { opacity: 1; scale: 1; } }
+@keyframes battle-brace { 0%, 100% { rotate: 0deg; } 25%, 70% { rotate: -10deg; scale: 1.08; } }
+@keyframes battle-clone { 0%, 12%, 100% { opacity: 0; translate: -130px 40px; } 25%, 45% { opacity: .8; translate: 0; } 70% { opacity: 1; translate: 50px -12px; } }
+@keyframes battle-charge { 0%, 100% { left: 4%; } 35%, 70% { left: 60%; rotate: -12deg; } }
+@keyframes battle-babies { 0%, 10% { translate: 0; } 50%, 70% { left: calc(60% + var(--i) * 3%); translate: 0 -15px; } 100% { left: 110%; } }
+@keyframes battle-tears { 0%, 10%, 100% { opacity: 0; translate: -50px -15px; } 35%, 65% { opacity: 1; translate: 25px 100px; } }
+@keyframes battle-flood { 0%, 15%, 100% { opacity: 0; scale: 1 .03; } 45%, 80% { opacity: .9; scale: 1; } }
+@media (max-width: 600px) {
+  .finale-battle { max-height: calc(100dvh - 95px); padding: 4px; }
+  .battle-health { font-size: 16px; }
+  .battle-stage { height: 300px; }
+  .battle-boss-anchor { right: 1%; max-width: 64%; }
+  .battle-actions { grid-template-columns: 1fr; gap: 9px; }
+  .battle-action { min-height: 82px; gap: 3px; padding: 10px 12px; }
+  .battle-action strong { font-size: 18px; }
+  .battle-status { font-size: 16px; }
+}
+@media (max-height: 500px) { .battle-stage { height: 210px; } }
+@media (prefers-reduced-motion: reduce) {
+  .battle-stage * { animation: none !important; }
+  .attacking .battle-boss { filter: drop-shadow(0 0 8px #f4c783) drop-shadow(0 8px 7px #0009); }
+  .battle-hit-effects { display: none; }
+  .battle-damage { opacity: 1; }
+  .battle-gas, .battle-fire, .battle-clone, .battle-baby, .battle-tear, .battle-flood { opacity: .65; }
+  .battle-baby { left: calc(32% + var(--i) * 6%); }
+}

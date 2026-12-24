@@ -1,0 +1,91 @@
+/* Keep the judge and raised cat on the left clear of contest text. */
+.world-background.contest {
+  background-image: url('../../assets/visuals/backgrounds/web/contest-cat-presentation.webp');
+  background-repeat: no-repeat;
+  background-position: 28% center;
+}
+.is-contest .world-shade { background: linear-gradient(90deg, transparent 48%, #302b2520); }
+.is-contest .film-grain { opacity: .035; }
+.is-contest .activity-counter { display: none; }
+
+/* Placement celebration (gold or silver victory layer): light the raised cat and keep
+   the bursts over the illustration, clear of the text panel. */
+.is-contest .victory-rays, .is-contest .victory-glow { left: 33%; top: 22%; }
+/* The illustration is bright and busy: stronger light and outlined pieces keep the celebration readable. */
+.is-contest .victory-rays { background: repeating-conic-gradient(from 0deg, #ffe27aa0 0deg 6deg, transparent 6deg 18deg); }
+.is-contest .victory-glow { width: 56vmin; height: 56vmin; margin: -28vmin 0 0 -28vmin; background: radial-gradient(circle, #fff6d088 0, #ffe08a80 30%, #f7c94840 56%, transparent 72%); }
+.is-contest .victory-effects.silver .victory-rays { background: repeating-conic-gradient(from 0deg, #ffffff90 0deg 6deg, transparent 6deg 18deg); }
+.is-contest .victory-effects.silver .victory-glow { background: radial-gradient(circle, #ffffff88 0, #eef3f780 30%, #c9d3da40 56%, transparent 72%); }
+.is-contest .victory-confetti { width: 15px; height: 19px; box-shadow: 0 0 0 2px #3b2a1c99, inset 0 -3px #0002; }
+.is-contest .victory-confetti.ribbon { width: 9px; height: 30px; }
+.is-contest .victory-burst > i { width: 8px; box-shadow: 0 0 0 1.5px #5b321b99, 0 0 10px var(--color); }
+.is-contest .victory-burst::before { box-shadow: 0 0 0 2px #5b321b55; }
+@media (min-width: 601px) { .is-contest .victory-burst { left: calc(var(--x) * .55); } }
+@media (max-width: 600px) { .is-contest .victory-burst { top: calc(var(--phone-y) * .5); } }
+@media (max-width: 760px) and (orientation: portrait) { .is-contest .victory-rays, .is-contest .victory-glow { left: 47%; top: 20%; } }
+
+.activity-dock.contest-dock,
+body:has(.is-contest) .notification-dialog {
+  position: fixed;
+  inset: 150px 24px auto auto;
+  translate: none;
+  width: min(560px, 46vw);
+  max-height: calc(100dvh - 186px);
+  margin: 0;
+  border-radius: 18px;
+}
+.contest-dock .dock-content {
+  min-height: 0;
+  max-height: calc(100dvh - 190px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 28px;
+  overflow-wrap: anywhere;
+}
+.contest-dock h2 { margin: 10px 0 20px; font-size: 30px; }
+.contest-dock h3 { margin: 24px 0 10px; font-size: 20px; }
+.contest-dock .contest-story, .contest-dock .contest-expectations {
+  color: var(--ink);
+  font-size: 21px;
+  line-height: 1.65;
+}
+.contest-dock .button { white-space: normal; }
+.contest-candidates { display: grid; gap: 12px; margin-top: 20px; }
+.contest-candidate { display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px; text-align: left; }
+.contest-candidate[aria-pressed="true"] { background: #e6edda; outline: 3px solid #315d5a; outline-offset: -3px; }
+.contest-candidate > span { display: grid; gap: 7px; min-width: 0; }
+.contest-candidate small { font: 14px/1.5 'Segoe UI', sans-serif; }
+.contest-candidate .pet-art, .contest-participant .pet-art { width: 64px; flex-shrink: 0; }
+.contest-participant { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+.contest-prizes { padding-left: 24px; font-size: 19px; line-height: 1.65; }
+.contest-dock .button:focus-visible { outline: 3px solid #a63e32; outline-offset: 3px; }
+body:has(.is-contest) .notification-dialog::backdrop {
+  background: #302b2520;
+  backdrop-filter: none;
+}
+body:has(.is-contest) .notification-content {
+  overflow-wrap: anywhere;
+}
+
+/* In portrait, keep the upper illustration visible above a lower-right sheet. */
+@media (max-width: 760px) and (orientation: portrait) {
+  .activity-dock.contest-dock,
+  body:has(.is-contest) .notification-dialog {
+    inset: auto 12px 26px auto;
+    width: min(460px, calc(100vw - 32px));
+    max-height: calc(50dvh - 32px);
+  }
+  .contest-dock .dock-content { max-height: calc(50dvh - 36px); padding: 18px; }
+  .contest-dock h2 { font-size: 25px; margin-bottom: 14px; }
+  .contest-dock .contest-story, .contest-dock .contest-expectations { font-size: 18px; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .activity-dock.contest-dock,
+  body:has(.is-contest) .notification-dialog {
+    inset: 108px 12px auto auto;
+    max-height: calc(100dvh - 130px);
+  }
+  .contest-dock .dock-content { max-height: calc(100dvh - 134px); padding: 16px; }
+  .contest-dock h2 { font-size: 24px; margin: 6px 0 12px; }
+  .contest-dock .contest-story, .contest-dock .contest-expectations { font-size: 18px; }
+}

@@ -1,0 +1,24 @@
+/* Pet card warning: a card flashes red at irregular moments while a stat is close to losing the pet
+   (see model.mjs). The stat at risk stays marked between flashes. Shared by both themes. */
+.pet-status-card[data-danger] { --danger-cycle: 7300ms; position: relative; isolation: isolate; }
+.pet-status-card[data-danger]::after {
+  content: ""; position: absolute; inset: -2px; z-index: -1; border-radius: inherit; pointer-events: none; opacity: 0;
+  background: #d9483b38; box-shadow: 0 0 0 3px #c4392d, 0 0 22px 4px #e0523fb0;
+  animation: pet-danger-flash var(--danger-cycle) linear var(--danger-delay, 0ms) infinite;
+}
+.pet-stat[data-danger] .pet-stat-label, .pet-stat[data-danger] .pet-stat-number { color: #b3362b; font-weight: 800; }
+.pet-stat[data-danger] .pet-meter { outline: 2px solid #c4392d; outline-offset: 1px; }
+
+/* Two quick blinks, a long pause, one blink, a longer pause: sporadic rather than a steady pulse. */
+@keyframes pet-danger-flash {
+  0%, 9%, 50%, 100% { opacity: 0; }
+  1.5%, 6% { opacity: 1; }
+  3.5% { opacity: .25; }
+  44% { opacity: 0; }
+  46% { opacity: .9; }
+}
+
+/* Reduced motion: no flashing, a steady red frame instead. */
+@media (prefers-reduced-motion: reduce) {
+  .pet-status-card[data-danger]::after { animation: none; opacity: .8; }
+}

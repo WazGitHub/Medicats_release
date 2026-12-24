@@ -1,0 +1,20 @@
+.pet-art[data-pet][data-reaction="happy"], .pet-life[data-pet] .pet-art[data-reaction="happy"] { animation: pet-reaction-happy 1400ms ease-out both; }
+.pet-art[data-pet][data-reaction="sad"], .pet-life[data-pet] .pet-art[data-reaction="sad"] { animation: pet-reaction-sad 1400ms ease-out both; }
+/* Override blink opacity while keeping its independent animation clock running. */
+.pet-life:has([data-reaction]) .pet-idle-open { opacity: 1 !important; }
+.pet-life:has([data-reaction]) .pet-idle-closed { visibility: hidden; }
+@keyframes pet-reaction-happy {
+  0%, 100% { transform: none; }
+  18% { transform: translateY(-5px) scale(1.035); }
+  35% { transform: translateY(0) scale(1.015, .985); }
+  48% { transform: translateY(-2px); }
+  65% { transform: none; }
+}
+@keyframes pet-reaction-sad {
+  0%, 100% { transform: none; }
+  22%, 55% { transform: translateY(3px) rotate(-2deg) scale(.98); }
+  75% { transform: translateY(1px) rotate(1deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pet-art[data-pet][data-reaction], .pet-life[data-pet] .pet-art[data-reaction] { animation: none; }
+}

@@ -1,0 +1,4 @@
+.activity-option.extra-effort-option { align-items: center; flex-wrap: wrap; gap: 8px; }
+.extra-effort-option > span:first-child { flex: 1 1 100px; min-width: 0; }
+.activity-option.extra-effort-option > .action-cost { flex: 0 0 auto; }
+.extra-effort-option small { line-height: 1.35; }
